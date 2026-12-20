@@ -1,0 +1,128 @@
+python 3.12.3 | torch 2.16.0+cu132 | numpy 2.5.4 | pandas 3.0.6 | matplotlib 3.11.2
+data check passed: {"rows": 1797, "split_counts": {"train": 1257, "validation": 270, "test": 270}, "pixel_min": 0, "pixel_max": 16, "n_unique_ids": 1797}
+
+== Pilot (validation loss only; test split not loaded into any model) ==
+hidden= 32 lr=0.001  d2=0.05646 d8=0.03532 d16=0.03520 mean=0.04232
+hidden= 32 lr=0.003  d2=0.04446 d8=0.02348 d16=0.02189 mean=0.02994
+hidden= 32 lr=0.01   d2=0.04055 d8=0.01790 d16=0.01425 mean=0.02424
+hidden= 32 lr=0.03   d2=0.03780 d8=0.01677 d16=0.01464 mean=0.02307
+hidden= 64 lr=0.001  d2=0.05152 d8=0.02693 d16=0.02199 mean=0.03348
+hidden= 64 lr=0.003  d2=0.04253 d8=0.01957 d16=0.01316 mean=0.02509
+hidden= 64 lr=0.01   d2=0.03659 d8=0.01509 d16=0.00943 mean=0.02037
+hidden= 64 lr=0.03   d2=0.03701 d8=0.01563 d16=0.00990 mean=0.02085
+hidden=128 lr=0.001  d2=0.04732 d8=0.01881 d16=0.01317 mean=0.02644
+hidden=128 lr=0.003  d2=0.03915 d8=0.01523 d16=0.00873 mean=0.02104
+hidden=128 lr=0.01   d2=0.03589 d8=0.01319 d16=0.00694 mean=0.01867
+hidden=128 lr=0.03   d2=0.03680 d8=0.01494 d16=0.00953 mean=0.02042
+
+== Frozen setup (written before the test split is evaluated) ==
+{
+  "architecture": "64 -> 128 -> d -> 128 -> 64",
+  "hidden": 128,
+  "hidden_activation": "ReLU",
+  "latent_activation": "none (linear code)",
+  "output_activation": "Sigmoid",
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "objective": "mean squared error over all pixels (target = normalised input)",
+  "epochs": 30,
+  "batch_size": 64,
+  "seed": 42,
+  "shuffle": "torch.randperm with a generator seeded 42, re-created for every model",
+  "selection": "lowest validation MSE epoch, earliest epoch on ties",
+  "choice_rule": "lowest mean (over d = 2, 8, 16) best-validation MSE in the pilot grid"
+}
+
+== Final runs (seed 42) ==
+d= 2 params=17,218 best_epoch=30 best_val=0.03589 final_val=0.03589 final_train=0.03182
+d= 8 params=18,760 best_epoch=29 best_val=0.01319 final_val=0.01331 final_train=0.00993
+d=16 params=20,816 best_epoch=30 best_val=0.00694 final_val=0.00694 final_train=0.00493
+
+== Test evaluation of the frozen checkpoints ==
+d= 2 test MSE = 0.03279
+d= 8 test MSE = 0.01281
+d=16 test MSE = 0.00673
+baseline: predict the train-mean image -> 0.07289
+baseline: PCA (train-fit) -> d=2: 0.05250, d=8: 0.02380, d=16: 0.01116
+
+fixed reference IDs: [5, 13]; d=2 worst-two IDs: [1022, 1264]
+
+per-image test MSE: {"2": {"mean": 0.032791254455568616, "median": 0.029486363753676414, "p90": 0.05264660678803921, "max": 0.10414975136518478, "frac_images_improved_vs_d2": null}, "8": {"mean": 0.012806043617806778, "median": 0.01089875167235732, "p90": 0.02346407640725374, "max": 0.047085341066122055, "frac_images_improved_vs_d2": 0.9888888888888889}, "16": {"mean": 0.006731746022382544, "median": 0.005719088716432452, "p90": 0.011507974192500114, "max": 0.026019787415862083, "frac_images_improved_vs_d2": 1.0}}
+failure cases: {
+ "5": {
+  "ink_total": 21.375,
+  "ink_percentile": 76.66666666666667,
+  "mse_d2": 0.05003434419631958,
+  "lost_ink_share_d2": 0.627538800239563,
+  "ink_ratio_d2": 0.9099516272544861,
+  "error_rank_d2": 34,
+  "mse_d8": 0.023682119324803352,
+  "lost_ink_share_d8": 0.6109359860420227,
+  "ink_ratio_d8": 0.946043074131012,
+  "error_rank_d8": 26,
+  "mse_d16": 0.015319867059588432,
+  "lost_ink_share_d16": 0.5646152496337891,
+  "ink_ratio_d16": 0.9646371006965637,
+  "error_rank_d16": 10
+ },
+ "13": {
+  "ink_total": 20.0625,
+  "ink_percentile": 57.77777777777777,
+  "mse_d2": 0.018832912668585777,
+  "lost_ink_share_d2": 0.7227200269699097,
+  "ink_ratio_d2": 0.9250397682189941,
+  "error_rank_d2": 227,
+  "mse_d8": 0.013312803581357002,
+  "lost_ink_share_d8": 0.8283213376998901,
+  "ink_ratio_d8": 0.9159924387931824,
+  "error_rank_d8": 96,
+  "mse_d16": 0.006268757861107588,
+  "lost_ink_share_d16": 0.28104454278945923,
+  "ink_ratio_d16": 1.0495456457138062,
+  "error_rank_d16": 123
+ },
+ "1022": {
+  "ink_total": 21.5625,
+  "ink_percentile": 80.0,
+  "mse_d2": 0.10414975881576538,
+  "lost_ink_share_d2": 0.6150198578834534,
+  "ink_ratio_d2": 0.8169746994972229,
+  "error_rank_d2": 1,
+  "mse_d8": 0.02046564593911171,
+  "lost_ink_share_d8": 0.6482395529747009,
+  "ink_ratio_d8": 0.9294557571411133,
+  "error_rank_d8": 39,
+  "mse_d16": 0.009329291060566902,
+  "lost_ink_share_d16": 0.4813016653060913,
+  "ink_ratio_d16": 1.0045256614685059,
+  "error_rank_d16": 46
+ },
+ "1264": {
+  "ink_total": 16.4375,
+  "ink_percentile": 6.296296296296296,
+  "mse_d2": 0.1036331057548523,
+  "lost_ink_share_d2": 0.27861088514328003,
+  "ink_ratio_d2": 1.3411622047424316,
+  "error_rank_d2": 2,
+  "mse_d8": 0.03262881934642792,
+  "lost_ink_share_d8": 0.3836933672428131,
+  "ink_ratio_d8": 1.083846092224121,
+  "error_rank_d8": 8,
+  "mse_d16": 0.007613250985741615,
+  "lost_ink_share_d16": 0.6147463321685791,
+  "ink_ratio_d16": 0.984300971031189,
+  "error_rank_d16": 81
+ }
+}
+Spearman(total ink, per-image MSE of d=2 model) = 0.046
+overlap of the 20 hardest test images: d2&d8=5, d2&d16=4, d8&d16=12
+
+== Supplementary: same frozen setup, other seeds ==
+       mean      std      min      max
+d                                     
+2   0.03391  0.00115  0.03279  0.03602
+8   0.01251  0.00045  0.01189  0.01304
+16  0.00697  0.00024  0.00654  0.00737
+seeds where test MSE strictly falls 2 -> 8 -> 16: 10 / 10
+
+done in 30s -> results/

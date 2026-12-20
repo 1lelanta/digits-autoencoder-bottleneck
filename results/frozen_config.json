@@ -1,0 +1,16 @@
+{
+  "architecture": "64 -> 128 -> d -> 128 -> 64",
+  "hidden": 128,
+  "hidden_activation": "ReLU",
+  "latent_activation": "none (linear code)",
+  "output_activation": "Sigmoid",
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "objective": "mean squared error over all pixels (target = normalised input)",
+  "epochs": 30,
+  "batch_size": 64,
+  "seed": 42,
+  "shuffle": "torch.randperm with a generator seeded 42, re-created for every model",
+  "selection": "lowest validation MSE epoch, earliest epoch on ties",
+  "choice_rule": "lowest mean (over d = 2, 8, 16) best-validation MSE in the pilot grid"
+}
