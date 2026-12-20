@@ -1,0 +1,2 @@
+# Extra dependency for the bonus (on top of the main requirements.txt)
+scikit-learn

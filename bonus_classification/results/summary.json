@@ -1,0 +1,28 @@
+{
+  "majority_class_test_accuracy": 0.08518518518518518,
+  "paired_bootstrap_ae_minus_pca": {
+    "2": {
+      "ae_minus_pca_accuracy": 0.20000000000000007,
+      "ci95": [
+        0.14064814814814816,
+        0.2556481481481476
+      ]
+    },
+    "8": {
+      "ae_minus_pca_accuracy": 0.022222222222222254,
+      "ci95": [
+        -0.011111111111111112,
+        0.05555555555555555
+      ]
+    },
+    "16": {
+      "ae_minus_pca_accuracy": -0.007407407407407418,
+      "ci95": [
+        -0.026018518518518514,
+        0.014814814814814815
+      ]
+    }
+  },
+  "random_encoder_seeds": 10,
+  "bootstrap_resamples": 2000
+}
