@@ -1,2 +1,0 @@
-# Extra dependency for the bonus (on top of the main requirements.txt); brings scipy with it
-scikit-learn

@@ -224,4 +224,4 @@ d
 16  0.00697  0.00024  0.00654  0.00737
 seeds where test MSE strictly falls 2 -> 8 -> 16: 10 / 10
 
-done in 39s -> results/
+done in 95s -> results/
