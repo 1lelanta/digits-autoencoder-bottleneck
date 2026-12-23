@@ -48,6 +48,11 @@ def run_final(hidden, lr, Xtr, Xva, out, log):
     curve_rows = []
     for d in DIMS:
         r = runs[d]
+        log(f"\n--- d = {d}  ({r['params']:,} parameters) ---")
+        log("epoch   train MSE   val MSE")
+        for e in range(EPOCHS):
+            mark = "  <- selected (lowest validation)" if e + 1 == r["best_epoch"] else ""
+            log(f"{e + 1:5d}   {r['train'][e]:.5f}    {r['val'][e]:.5f}{mark}")
         log(f"d={d:2d} params={r['params']:6,d} best_epoch={r['best_epoch']:2d} "
             f"best_val={r['best_val']:.5f} final_val={r['val'][-1]:.5f} final_train={r['train'][-1]:.5f}")
         for e in range(EPOCHS):

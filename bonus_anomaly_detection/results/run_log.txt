@@ -1,0 +1,68 @@
+frozen setup: width 128, lr 0.01, 30 epochs, batch 64, seed 42
+
+== A. Leave-one-digit-out (retrains 30 models on normal digits only) ==
+digit 0 (23 anomalies) d=2: AE AUROC 0.989 | PCA AUROC 0.878
+digit 0 (23 anomalies) d=8: AE AUROC 0.996 | PCA AUROC 0.937
+digit 0 (23 anomalies) d=16: AE AUROC 0.997 | PCA AUROC 0.894
+digit 1 (27 anomalies) d=2: AE AUROC 0.957 | PCA AUROC 0.815
+digit 1 (27 anomalies) d=8: AE AUROC 0.805 | PCA AUROC 0.671
+digit 1 (27 anomalies) d=16: AE AUROC 0.855 | PCA AUROC 0.682
+digit 2 (29 anomalies) d=2: AE AUROC 0.981 | PCA AUROC 0.891
+digit 2 (29 anomalies) d=8: AE AUROC 0.988 | PCA AUROC 0.950
+digit 2 (29 anomalies) d=16: AE AUROC 0.976 | PCA AUROC 0.962
+digit 3 (29 anomalies) d=2: AE AUROC 0.916 | PCA AUROC 0.493
+digit 3 (29 anomalies) d=8: AE AUROC 0.975 | PCA AUROC 0.840
+digit 3 (29 anomalies) d=16: AE AUROC 0.915 | PCA AUROC 0.654
+digit 4 (24 anomalies) d=2: AE AUROC 0.988 | PCA AUROC 0.923
+digit 4 (24 anomalies) d=8: AE AUROC 0.999 | PCA AUROC 0.975
+digit 4 (24 anomalies) d=16: AE AUROC 0.987 | PCA AUROC 0.954
+digit 5 (26 anomalies) d=2: AE AUROC 0.955 | PCA AUROC 0.767
+digit 5 (26 anomalies) d=8: AE AUROC 0.985 | PCA AUROC 0.938
+digit 5 (26 anomalies) d=16: AE AUROC 0.971 | PCA AUROC 0.911
+digit 6 (29 anomalies) d=2: AE AUROC 0.996 | PCA AUROC 0.844
+digit 6 (29 anomalies) d=8: AE AUROC 0.900 | PCA AUROC 0.911
+digit 6 (29 anomalies) d=16: AE AUROC 0.880 | PCA AUROC 0.683
+digit 7 (30 anomalies) d=2: AE AUROC 0.972 | PCA AUROC 0.916
+digit 7 (30 anomalies) d=8: AE AUROC 0.996 | PCA AUROC 0.976
+digit 7 (30 anomalies) d=16: AE AUROC 0.985 | PCA AUROC 0.947
+digit 8 (23 anomalies) d=2: AE AUROC 0.888 | PCA AUROC 0.506
+digit 8 (23 anomalies) d=8: AE AUROC 0.911 | PCA AUROC 0.772
+digit 8 (23 anomalies) d=16: AE AUROC 0.914 | PCA AUROC 0.812
+digit 9 (30 anomalies) d=2: AE AUROC 0.923 | PCA AUROC 0.608
+digit 9 (30 anomalies) d=8: AE AUROC 0.948 | PCA AUROC 0.805
+digit 9 (30 anomalies) d=16: AE AUROC 0.909 | PCA AUROC 0.749
+
+macro average over the 10 held-out digits:
+           auroc     ap    tpr    fpr
+method d                             
+AE     2   0.957  0.705  0.616  0.028
+       8   0.950  0.750  0.757  0.058
+       16  0.939  0.685  0.674  0.051
+PCA    2   0.764  0.286  0.129  0.039
+       8   0.877  0.475  0.329  0.029
+       16  0.825  0.421  0.378  0.043
+mean-image distance reference: AUROC 0.630  AP 0.189
+bootstrap 95% CI of macro AUROC AE d=2: [0.944, 0.968]
+bootstrap 95% CI of macro AUROC AE d=8: [0.937, 0.961]
+bootstrap 95% CI of macro AUROC AE d=16: [0.924, 0.954]
+bootstrap 95% CI of macro AUROC PCA d=2: [0.742, 0.787]
+bootstrap 95% CI of macro AUROC PCA d=8: [0.854, 0.899]
+bootstrap 95% CI of macro AUROC PCA d=16: [0.798, 0.849]
+
+easiest anomaly at d=8: digit 4 (AUROC 0.999); hardest: digit 1 (AUROC 0.805)
+
+== B. Non-digit anomalies with the frozen main checkpoints ==
+d=2: uniform noise 1.00, pixel-shuffled 1.00, inverted 1.00, mirrored 0.88, 4x4 occluded 0.97, blank 1.00
+d=8: uniform noise 1.00, pixel-shuffled 1.00, inverted 1.00, mirrored 0.91, 4x4 occluded 0.96, blank 1.00
+d=16: uniform noise 1.00, pixel-shuffled 1.00, inverted 1.00, mirrored 0.92, 4x4 occluded 0.93, blank 1.00
+method             AE                  PCA              
+d                  2      8      16     2      8      16
+anomaly                                                 
+4x4 occluded    0.965  0.965  0.932  0.889  0.937  0.906
+blank           1.000  1.000  0.996  1.000  1.000  0.959
+inverted        1.000  1.000  1.000  1.000  1.000  1.000
+mirrored        0.881  0.913  0.919  0.707  0.840  0.862
+pixel-shuffled  1.000  1.000  1.000  1.000  1.000  1.000
+uniform noise   1.000  1.000  1.000  1.000  1.000  1.000
+
+done -> /home/claude/digits-autoencoder-bottleneck/bonus_anomaly_detection/results

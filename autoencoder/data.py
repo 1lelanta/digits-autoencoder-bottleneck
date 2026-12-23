@@ -9,7 +9,7 @@ from .config import EXPECTED, PIXELS
 def load_and_verify(path):
     """Read the CSV and assert every property the brief promises. Returns (df, info)."""
     df = pd.read_csv(path)
-    assert list(df.columns) == ["sample_id", "split"] + PIXELS, "unexpected columns / order"
+    assert list(df.columns) == ["sample_id", "split"] + PIXELS, "unexpected columns / order" """ checks existence of every column"""
     assert len(df) == sum(EXPECTED.values()), f"expected 1797 rows, got {len(df)}"
     counts = df["split"].value_counts().to_dict()
     assert counts == EXPECTED, f"split counts {counts} != {EXPECTED}"
