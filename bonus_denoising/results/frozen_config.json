@@ -1,0 +1,24 @@
+{
+  "experiment": "denoising autoencoder",
+  "noise": {
+    "distribution": "Gaussian",
+    "mean": 0.0,
+    "std": 0.15,
+    "clipping": [
+      0.0,
+      1.0
+    ]
+  },
+  "objective": "noisy input -> clean target",
+  "architecture": "64 -> 128 -> d -> 128 -> 64",
+  "hidden_activation": "ReLU",
+  "latent_activation": "none (linear code)",
+  "output_activation": "Sigmoid",
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "epochs": 30,
+  "batch_size": 64,
+  "seed": 42,
+  "shuffle": "torch.randperm with a generator seeded 42, re-created for every model",
+  "selection": "lowest fixed-noise validation MSE epoch, earliest epoch on ties"
+}

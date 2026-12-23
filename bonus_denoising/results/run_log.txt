@@ -1,0 +1,11 @@
+data check passed: {"rows": 1797, "split_counts": {"train": 1257, "validation": 270, "test": 270}, "pixel_min": 0, "pixel_max": 16, "n_unique_ids": 1797}
+
+== Training denoising autoencoders on train + validation only ==
+d= 2 params= 17218 best_epoch=28 best_val=0.03786
+d= 8 params= 18760 best_epoch=28 best_val=0.01736
+d=16 params= 20816 best_epoch=27 best_val=0.01202
+d= 2 test noisy-input MSE baseline=0.01465 denoised test MSE=0.03535
+d= 8 test noisy-input MSE baseline=0.01465 denoised test MSE=0.01648
+d=16 test noisy-input MSE baseline=0.01465 denoised test MSE=0.01198
+
+done in 3s -> /home/l/digits-autoencoder-bottleneck/bonus_denoising/results/

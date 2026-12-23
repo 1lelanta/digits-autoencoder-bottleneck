@@ -1,0 +1,65 @@
+{
+  "frozen_config": {
+    "experiment": "denoising autoencoder",
+    "noise": {
+      "distribution": "Gaussian",
+      "mean": 0.0,
+      "std": 0.15,
+      "clipping": [
+        0.0,
+        1.0
+      ]
+    },
+    "objective": "noisy input -> clean target",
+    "architecture": "64 -> 128 -> d -> 128 -> 64",
+    "hidden_activation": "ReLU",
+    "latent_activation": "none (linear code)",
+    "output_activation": "Sigmoid",
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "epochs": 30,
+    "batch_size": 64,
+    "seed": 42,
+    "shuffle": "torch.randperm with a generator seeded 42, re-created for every model",
+    "selection": "lowest fixed-noise validation MSE epoch, earliest epoch on ties"
+  },
+  "data_check": {
+    "rows": 1797,
+    "split_counts": {
+      "train": 1257,
+      "validation": 270,
+      "test": 270
+    },
+    "pixel_min": 0,
+    "pixel_max": 16,
+    "n_unique_ids": 1797
+  },
+  "noise_std": 0.15,
+  "test_noisy_input_mse": 0.014646664261817932,
+  "by_dim": {
+    "2": {
+      "params": 17218,
+      "best_epoch": 28,
+      "best_validation_mse": 0.03785575181245804,
+      "test_denoised_mse": 0.03534957766532898
+    },
+    "8": {
+      "params": 18760,
+      "best_epoch": 28,
+      "best_validation_mse": 0.01735658384859562,
+      "test_denoised_mse": 0.016482779756188393
+    },
+    "16": {
+      "params": 20816,
+      "best_epoch": 27,
+      "best_validation_mse": 0.01202396396547556,
+      "test_denoised_mse": 0.011981225572526455
+    }
+  },
+  "example_ids": [
+    5,
+    13,
+    32,
+    34
+  ]
+}
