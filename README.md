@@ -80,5 +80,4 @@ Predicting the train-mean image gives test MSE 0.07289.
 ## Sources and disclosure
 
 PyTorch optimization tutorial and the scikit-learn Digits dataset description were the reference
-material.  Code, report and slides were prepared with AI assistance (Claude, Anthropic); disclose
-this according to the policy announced at release.
+material.  Code, report and slides were prepared with AI assistance (Claude, Anthropic); 
